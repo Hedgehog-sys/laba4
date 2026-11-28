@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Клиент API</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ccc; padding: 10px; }
+        .error-box { padding: 15px; background: #ffebeb; color: #b30000; font-weight: bold; border: 1px solid red; }
+    </style>
+</head>
+<body>
+    <h1>Данные из API в виде таблицы</h1>
+    {% if error_message %}
+        <div class="error-box">{{ error_message }}</div>
+    {% else %}
+        <table>
+            <tr><th>ID</th><th>Название</th><th>Контент</th><th>ID Категории</th></tr>
+            {% for item in women_list %}
+            <tr>
+                <td>{{ item.id }}</td>
+                <td>{{ item.title }}</td>
+                <td>{{ item.content }}</td>
+                <td>{{ item.cat }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+</body>
+</html>
